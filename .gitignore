@@ -5,6 +5,8 @@ env/
 
 # Environment secrets
 .env
+.env*
+!.env.example
 
 # Python cache
 __pycache__/
@@ -14,6 +16,7 @@ __pycache__/
 # MLflow local artifacts and database
 mlflow.db
 mlartifacts/
+mlruns/
 
 # Generated output files
 drift_results.csv

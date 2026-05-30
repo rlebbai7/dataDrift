@@ -2,6 +2,10 @@ import os
 import json
 from typing import TypedDict, List, Dict, Any
 
+import langchain
+if not hasattr(langchain, "debug"):
+    langchain.debug = False
+
 import numpy as np
 import pandas as pd
 from scipy.stats import ks_2samp
