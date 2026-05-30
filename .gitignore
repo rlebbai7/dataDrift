@@ -1,0 +1,33 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment secrets
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# MLflow local artifacts and database
+mlflow.db
+mlartifacts/
+
+# Generated output files
+drift_results.csv
+drift_summary.json
+drift_metrics.csv
+drift_analysis_all_plots.png
+
+# Zipped folders
+*.zip
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
