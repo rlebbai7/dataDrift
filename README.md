@@ -137,7 +137,19 @@ The **final drift label** per feature is the worst of PSI and KS labels.
 
 ---
 
-## Where to go from here
+## The three tiers in this repo
+
+This repo contains three progressively more complete versions. Start here and move up when you're ready.
+
+| Folder | Level | What it adds |
+|---|---|---|
+| *(root)* | Starter | Simple pipeline, no Docker, quick to run locally |
+| [`production/`](production/README.md) | Production | Docker + docker-compose, API versioning, health probes, typed errors |
+| [`productionLLM/`](productionLLM/README.md) | Production + LLM | Adds a GPT-4o-mini explanation agent for plain-English drift summaries |
+
+---
+
+## Where to go from here (beyond this repo)
 
 This project covers the basics. Some natural next steps to build on:
 

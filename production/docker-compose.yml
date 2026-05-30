@@ -1,0 +1,54 @@
+version: "3.8"
+services:
+  # ─── MLflow Tracking Server ───────────────────────────────────────────────
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.16.2
+    container_name: drift_mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    command: >
+      mlflow server
+      --backend-store-uri sqlite:///mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000
+    networks:
+      - drift_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  # ─── Drift Detection API ──────────────────────────────────────────────────
+  drift_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: drift_api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_EXPERIMENT_NAME: drift_detection
+    volumes:
+      # Mount data directory so you can swap CSVs without rebuilding
+      - ./data:/app/data:ro
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    networks:
+      - drift_net
+    restart: unless-stopped
+
+networks:
+  drift_net:
+    driver: bridge
+
+volumes:
+  mlflow_data:
